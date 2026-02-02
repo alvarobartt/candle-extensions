@@ -11,10 +11,16 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-candle = { version = "0.*", package = "candle-core", features = ["cuda"] }
-half = { version = "2.3.1", features = ["num-traits"] }
+candle = { workspace = true }
+half = { workspace = true }
 
 [build-dependencies]
 anyhow = { version = "1", features = ["backtrace"] }
 num_cpus = "1.15.0"
 rayon = "1.7.0"
+
+[features]
+default = ["dep:candle", "dep:half", "dynamic-linking"]
+dynamic-loading = ["cudarc?/dynamic-loading", "cudarc?/cuda-version-from-build-system"]
+dynamic-linking = ["cudarc?/dynamic-linking", "cudarc?/cuda-version-from-build-system"]
+static-linking = ["cudarc?/static-linking"]
