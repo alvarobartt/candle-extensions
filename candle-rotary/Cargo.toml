@@ -22,7 +22,7 @@ anyhow = { workspace = true }
 candle-nn = { workspace = true }
 
 [features]
-default = ["dep:candle", "dep:half", "dynamic-linking"]
+default = ["candle-extensions/candle", "candle-extensions/half", "dynamic-linking"]
 dynamic-loading = ["cudarc?/dynamic-loading", "cudarc?/cuda-version-from-build-system"]
 dynamic-linking = ["cudarc?/dynamic-linking", "cudarc?/cuda-version-from-build-system"]
 static-linking = ["cudarc?/static-linking"]

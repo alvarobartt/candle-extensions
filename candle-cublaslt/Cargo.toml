@@ -16,7 +16,7 @@ cudarc = { workspace = true }
 half = { workspace = true }
 
 [features]
-default = ["dep:candle", "dep:cudarc", "dep:half", "dynamic-linking"]
+default = ["candle-extensions/candle", "candle-extensions/cudarc", "candle-extensions/half", "dynamic-linking"]
 dynamic-loading = ["cudarc?/dynamic-loading", "cudarc?/cuda-version-from-build-system"]
 dynamic-linking = ["cudarc?/dynamic-linking", "cudarc?/cuda-version-from-build-system"]
 static-linking = ["cudarc?/static-linking"]
